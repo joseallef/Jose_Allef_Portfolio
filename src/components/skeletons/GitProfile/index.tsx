@@ -7,7 +7,7 @@ interface IPropGitProfile {
 
 export const GitProfile = ({ user, loading }: IPropGitProfile) => {
   return (
-    <div className="rounded-lg border border-border bg-card text-card-foreground shadow-sm p-6 w-full max-w-2xl mx-auto">
+    <div className="rounded-lg border border-border bg-card text-card-foreground shadow-xs p-6 w-full max-w-2xl mx-auto">
       <div className="flex flex-col md:flex-row items-center gap-6">
         <div className="shrink-0">
           {loading ? (
@@ -24,12 +24,12 @@ export const GitProfile = ({ user, loading }: IPropGitProfile) => {
         <div className="flex-1 w-full space-y-4">
           {loading ? (
             <div className="space-y-3">
-              <div className="h-6 bg-muted rounded w-3/4 animate-pulse" />
+              <div className="h-6 bg-muted rounded-sm w-3/4 animate-pulse" />
               <div className="grid grid-cols-2 gap-4">
-                <div className="h-4 bg-muted rounded animate-pulse" />
-                <div className="h-4 bg-muted rounded animate-pulse" />
-                <div className="h-4 bg-muted rounded animate-pulse" />
-                <div className="h-4 bg-muted rounded animate-pulse" />
+                <div className="h-4 bg-muted rounded-sm animate-pulse" />
+                <div className="h-4 bg-muted rounded-sm animate-pulse" />
+                <div className="h-4 bg-muted rounded-sm animate-pulse" />
+                <div className="h-4 bg-muted rounded-sm animate-pulse" />
               </div>
             </div>
           ) : (

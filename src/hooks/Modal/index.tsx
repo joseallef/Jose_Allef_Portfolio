@@ -12,7 +12,7 @@ import React, {
 interface ModalContextProps {
   isOpen: boolean;
   project: IGetContentCms | null;
-  // eslint-disable-next-line no-unused-vars
+   
   openModal: (project: IGetContentCms) => void;
   closeModal: () => void;
 }
@@ -79,7 +79,7 @@ export const ModalProvider: React.FC<ModalProviderProps> = ({ children }) => {
       
       {/* Overlay Backdrop */}
       <div
-        className={`fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm transition-all duration-300 ${
+        className={`fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-xs transition-all duration-300 ${
           isOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
         }`}
         aria-hidden={!isOpen}
@@ -100,7 +100,7 @@ export const ModalProvider: React.FC<ModalProviderProps> = ({ children }) => {
             </h3>
             <button
               type="button"
-              className="rounded-full p-2 bg-muted text-muted-foreground hover:bg-destructive hover:text-destructive-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-ring"
+              className="rounded-full p-2 bg-muted text-muted-foreground hover:bg-destructive hover:text-destructive-foreground transition-colors focus:outline-hidden focus:ring-2 focus:ring-ring"
               onClick={closeModal}
               aria-label="Fechar modal"
             >
@@ -124,7 +124,7 @@ export const ModalProvider: React.FC<ModalProviderProps> = ({ children }) => {
           {/* Body */}
           <div className="p-6 space-y-6 max-h-[70vh] overflow-y-auto custom-scrollbar">
             {/* Project Image */}
-            <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-border bg-muted shadow-sm group">
+            <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-border bg-muted shadow-xs group">
               {project?.img[0]?.url ? (
                 <img
                   src={project.img[0].url}
@@ -176,7 +176,7 @@ export const ModalProvider: React.FC<ModalProviderProps> = ({ children }) => {
               href={project?.link}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-6 py-2 shadow-sm hover:shadow-md"
+              className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-6 py-2 shadow-xs hover:shadow-md"
             >
               <span>Visitar Projeto</span>
               <svg

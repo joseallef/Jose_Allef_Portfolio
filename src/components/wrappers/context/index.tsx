@@ -1,54 +1,60 @@
 'use client';
 
-import { parseCookies, setCookie } from 'nookies';
-import React, { createContext, useCallback, useEffect, useMemo, useState } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+} from 'react';
+
+export type Theme = 'dark' | 'light';
 
 type IContextType = {
-  themeApp: string;
+  themeApp: Theme;
   toggleTheme: () => void;
 };
+
+const THEME_COOKIE_MAX_AGE = 30 * 24 * 60 * 60;
+const DARK_QUERY = '(prefers-color-scheme: dark)';
 
 export const ThemeApp = createContext<IContextType>({
   themeApp: 'dark',
   toggleTheme: () => { },
 });
 
-export function ThemeGlobalApp({ children, initialTheme }: { children: React.ReactNode, initialTheme?: string }) {
-  const cookies = parseCookies();
-  const [themeApp, setThemeApp] = useState<string>(initialTheme || 'dark');
+const subscribeToDevice = (onChange: () => void) => {
+  const media = window.matchMedia(DARK_QUERY);
+  media.addEventListener('change', onChange);
+  return () => media.removeEventListener('change', onChange);
+};
 
-  const getThemeDevice = useCallback(() => {
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }, []);
+const getDeviceTheme = (): Theme =>
+  window.matchMedia(DARK_QUERY).matches ? 'dark' : 'light';
+
+const getServerTheme = (): Theme => 'dark';
+
+export function ThemeGlobalApp({ children, initialTheme }: { children: React.ReactNode, initialTheme?: Theme }) {
+  // Escolha explícita do usuário; sem ela, segue o tema do dispositivo
+  const [chosenTheme, setChosenTheme] = useState<Theme | undefined>(initialTheme);
+  const deviceTheme = useSyncExternalStore(subscribeToDevice, getDeviceTheme, getServerTheme);
+  const themeApp = chosenTheme ?? deviceTheme;
 
   const toggleTheme = useCallback(() => {
-    setThemeApp(prevTheme => {
-      const newTheme = prevTheme === 'dark' ? 'light' : 'dark';
-      setCookie(null, 'theme', newTheme, {
-        maxAge: 30 * 24 * 60 * 60,
-        path: '/',
-      });
-      return newTheme;
-    });
-  }, []);
-
-  const providers = useMemo(() => ({
-    themeApp,
-    toggleTheme,
-  }), [themeApp, toggleTheme]);
-
-  useEffect(() => {
-    const theme = cookies.theme || getThemeDevice();
-    setThemeApp(theme);
-    document.documentElement.setAttribute('data-theme', theme);
-  }, [cookies.theme, getThemeDevice]);
+    const newTheme: Theme = themeApp === 'dark' ? 'light' : 'dark';
+    document.cookie = `theme=${newTheme}; path=/; max-age=${THEME_COOKIE_MAX_AGE}; samesite=lax`;
+    setChosenTheme(newTheme);
+  }, [themeApp]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', themeApp);
   }, [themeApp]);
 
+  const value = useMemo(() => ({ themeApp, toggleTheme }), [themeApp, toggleTheme]);
+
   return (
-    <ThemeApp.Provider value={providers}>
+    <ThemeApp.Provider value={value}>
       {children}
     </ThemeApp.Provider>
   );

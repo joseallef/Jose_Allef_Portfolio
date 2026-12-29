@@ -137,7 +137,7 @@ export default function RepositoryGit() {
                     type="text"
                     name="nameRepo"
                     placeholder="Usuário do GitHub..."
-                    className={`flex h-10 w-full rounded-md border bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${searchError ? 'border-destructive focus-visible:ring-destructive' : 'border-input focus-visible:ring-ring'}`}
+                    className={`flex h-10 w-full rounded-md border bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${searchError ? 'border-destructive focus-visible:ring-destructive' : 'border-input focus-visible:ring-ring'}`}
                     value={nameRepository.nameRepo}
                     onChange={handleChange}
                     onKeyDown={(e) => e.key === 'Enter' && handleFindRepoGit()}
@@ -160,7 +160,7 @@ export default function RepositoryGit() {
                 </div>
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2"
+                  className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2"
                   onClick={handleFindRepoGit}
                   disabled={loading}
                 >
@@ -191,7 +191,7 @@ export default function RepositoryGit() {
                 <input
                   type="text"
                   placeholder="Filtrar por nome do repositório..."
-                  className={`flex h-10 w-full rounded-md border bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${filterError ? 'border-destructive focus-visible:ring-destructive' : 'border-input focus-visible:ring-ring'}`}
+                  className={`flex h-10 w-full rounded-md border bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 ${filterError ? 'border-destructive focus-visible:ring-destructive' : 'border-input focus-visible:ring-ring'}`}
                   value={filterTerm}
                   onChange={handleFilterChange}
                   aria-invalid={!!filterError}

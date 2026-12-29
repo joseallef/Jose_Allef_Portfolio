@@ -15,31 +15,35 @@
     "moduleResolution": "Bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "plugins": [
       {
         "name": "next"
       }
     ],
-    "baseUrl": "src/",
     "paths": {
       "@app/*": [
-        "app/*"
+        "./src/app/*"
       ],
       "@components/*": [
-        "components/*"
+        "./src/components/*"
       ],
       "@services/*": [
-        "services/*"
+        "./src/services/*"
+      ],
+      "hooks/*": [
+        "./src/hooks/*"
       ]
-    }
+    },
+    "target": "ES2017"
   },
   "include": [
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    "./dist/types/**/*.ts"
+    "./dist/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

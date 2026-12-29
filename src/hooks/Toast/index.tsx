@@ -15,7 +15,7 @@ interface IToastProvider {
 }
 
 interface IToastContext {
-  // eslint-disable-next-line no-unused-vars
+   
   showToast: (props: IToastProps) => void;
 }
 
@@ -121,11 +121,11 @@ export const ToastProvider: React.FC<IToastProvider> = ({ children }) => {
       {isShowToast && toastProps && (
         <div
           id="toast"
-          className={`fixed z-50 ${getPositionStyles(toastProps.position || 'top-center')} flex items-center w-full max-w-xs p-4 mb-4 text-gray-500 bg-white rounded-lg shadow dark:text-gray-400 dark:bg-gray-800`}
+          className={`fixed z-50 ${getPositionStyles(toastProps.position || 'top-center')} flex items-center w-full max-w-xs p-4 mb-4 text-gray-500 bg-white rounded-lg shadow-sm dark:text-gray-400 dark:bg-gray-800`}
           role="alert"
         >
           <div
-            className={`inline-flex items-center justify-center flex-shrink-0 w-8 h-8 text-${statusClass[toastProps.status]}-500 bg-${statusClass[toastProps.status]}-700 rounded-lg dark:bg-${statusClass[toastProps.status]}${toastProps?.status === "warning" || toastProps?.status === "info" ? `-700` : `-800`} dark:text-${statusClass[toastProps.status]}-200`}
+            className={`inline-flex items-center justify-center shrink-0 w-8 h-8 text-${statusClass[toastProps.status]}-500 bg-${statusClass[toastProps.status]}-700 rounded-lg dark:bg-${statusClass[toastProps.status]}${toastProps?.status === "warning" || toastProps?.status === "info" ? `-700` : `-800`} dark:text-${statusClass[toastProps.status]}-200`}
           >
             {statusIcons[toastProps.status]}
             <span className="sr-only">{`${toastProps.status.toLowerCase()} icon`}</span>
@@ -151,7 +151,7 @@ export const ToastProvider: React.FC<IToastProvider> = ({ children }) => {
               </svg>
             </button>
           )}
-          <div className="absolute bottom-0 left-0 h-1 bg-green-700 dark:bg-green-600 rounded" style={{ width: `${progress}%`, transition: 'width 100ms linear' }}></div>
+          <div className="absolute bottom-0 left-0 h-1 bg-green-700 dark:bg-green-600 rounded-sm" style={{ width: `${progress}%`, transition: 'width 100ms linear' }}></div>
         </div>
       )}
     </ToastContext.Provider>

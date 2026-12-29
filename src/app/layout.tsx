@@ -66,16 +66,17 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: ReactNode
 }) {
-  const cookieStore = cookies();
-  const theme = cookieStore.get('theme')?.value || 'dark';
+  const cookieStore = await cookies();
+  const savedTheme = cookieStore.get('theme')?.value;
+  const theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : undefined;
 
   return (
-    <html lang="pt-BR" data-theme={theme} className={`${inter.variable} ${robotoMono.variable}`}>
+    <html lang="pt-BR" data-theme={theme ?? 'dark'} className={`${inter.variable} ${robotoMono.variable}`}>
       <body>
         <Providers theme={theme}>
           {children}

@@ -79,7 +79,7 @@ export const ExperienceSection = () => {
           {experiences.map((exp, index) => (
             <div key={index} className="relative pl-8 md:pl-12">
               {/* Timeline Dot */}
-              <div className="absolute -left-[9px] top-0 h-4 w-4 rounded-full bg-primary ring-4 ring-background" />
+              <div className="absolute left-[-9px] top-0 h-4 w-4 rounded-full bg-primary ring-4 ring-background" />
               
               <div className="flex flex-col gap-2 mb-4">
                 <h3 className="text-xl font-bold text-foreground">{exp.title}</h3>

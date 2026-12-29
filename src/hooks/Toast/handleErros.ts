@@ -1,26 +1,22 @@
-
 interface IHandleErrors {
   status: "success" | "error" | "info" | "warning";
   message: string;
 }
 
-export const handleErrors = (error: any): IHandleErrors => {
-  let message = "An unknown error occurred";
-  let status: IHandleErrors["status"] = "error";
+const getMessage = (error: unknown): string | undefined => {
+  if (typeof error !== 'object' || error === null) return undefined;
 
-  if (error instanceof Error) {
-    // Check if it's a regular Error object
-    message = error.message;
-  } else if (error.response && error.response.data && typeof error.response.data.message === 'string') {
-    // Check if it's an error from an HTTP response
-    message = error.response.data.message;
-  } else if (error.message) {
-    // Generic message extraction
-    message = error.message;
-  }
-
-  return {
-    message,
-    status,
+  const { message, response } = error as {
+    message?: unknown;
+    response?: { data?: { message?: unknown } };
   };
+  // Prioriza a mensagem da resposta HTTP, exceto em instâncias de Error
+  const candidates = error instanceof Error ? [message] : [response?.data?.message, message];
+
+  return candidates.find((item): item is string => typeof item === 'string' && item.length > 0);
 };
+
+export const handleErrors = (error: unknown): IHandleErrors => ({
+  message: getMessage(error) ?? 'An unknown error occurred',
+  status: 'error',
+});
