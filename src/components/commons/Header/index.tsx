@@ -9,7 +9,7 @@ export default function Header() {
   const { toggleTheme, themeApp } = useContext(ThemeApp);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md supports-backdrop-filter:bg-background/60">
       <div className="flex h-16 items-center justify-between px-4 sm:px-8 max-w-7xl mx-auto">
         <div className="flex items-center gap-2">
           <Link href="/">
@@ -32,7 +32,7 @@ export default function Header() {
           
           <button
             onClick={() => toggleTheme()}
-            className="relative inline-flex h-9 w-16 items-center rounded-full border border-input bg-transparent shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
+            className="relative inline-flex h-9 w-16 items-center rounded-full border border-input bg-transparent shadow-xs transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
             aria-label="Alternar tema"
           >
             <span className={`absolute top-1/2 left-[3px] flex h-7 w-7 items-center justify-center rounded-full bg-primary transition-all duration-300 -translate-y-1/2 ${themeApp === 'dark' ? 'translate-x-7' : 'translate-x-0'}`}>

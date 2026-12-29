@@ -50,19 +50,19 @@ export const GitRepository = ({ repository, loading }: IPropGitProfile) => {
         {loading ? (
           <>
             {items.map((item) => (
-              <div key={item} className="rounded-lg border border-border bg-card text-card-foreground shadow-sm p-6 flex flex-col space-y-4">
+              <div key={item} className="rounded-lg border border-border bg-card text-card-foreground shadow-xs p-6 flex flex-col space-y-4">
                 <div className="flex items-center justify-between">
-                  <div className="h-5 bg-muted rounded w-1/3 animate-pulse"></div>
-                  <div className="h-4 bg-muted rounded w-1/6 animate-pulse"></div>
+                  <div className="h-5 bg-muted rounded-sm w-1/3 animate-pulse"></div>
+                  <div className="h-4 bg-muted rounded-sm w-1/6 animate-pulse"></div>
                 </div>
                 <div className="space-y-2">
-                  <div className="h-4 bg-muted rounded w-full animate-pulse"></div>
-                  <div className="h-4 bg-muted rounded w-3/4 animate-pulse"></div>
+                  <div className="h-4 bg-muted rounded-sm w-full animate-pulse"></div>
+                  <div className="h-4 bg-muted rounded-sm w-3/4 animate-pulse"></div>
                 </div>
                 <div className="flex justify-between pt-4">
-                  <div className="h-8 bg-muted rounded w-1/4 animate-pulse"></div>
-                  <div className="h-8 bg-muted rounded w-1/4 animate-pulse"></div>
-                  <div className="h-8 bg-muted rounded w-1/4 animate-pulse"></div>
+                  <div className="h-8 bg-muted rounded-sm w-1/4 animate-pulse"></div>
+                  <div className="h-8 bg-muted rounded-sm w-1/4 animate-pulse"></div>
+                  <div className="h-8 bg-muted rounded-sm w-1/4 animate-pulse"></div>
                 </div>
               </div>
             ))}
@@ -77,7 +77,7 @@ export const GitRepository = ({ repository, loading }: IPropGitProfile) => {
                 rel="noreferrer"
                 onMouseEnter={handleMouseEnter}
                 onMouseLeave={handleMouseLeave}
-                className="group relative flex flex-col justify-between rounded-lg border border-border bg-card text-card-foreground shadow-sm transition-all duration-300 hover:shadow-lg hover:border-primary/50 p-6"
+                className="group relative flex flex-col justify-between rounded-lg border border-border bg-card text-card-foreground shadow-xs transition-all duration-300 hover:shadow-lg hover:border-primary/50 p-6"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
@@ -89,7 +89,7 @@ export const GitRepository = ({ repository, loading }: IPropGitProfile) => {
                     </span>
                   </div>
                   
-                  <p className="text-sm text-muted-foreground line-clamp-2 min-h-[2.5rem]">
+                  <p className="text-sm text-muted-foreground line-clamp-2 min-h-10">
                     {repo.description || 'Sem descrição definida.'}
                   </p>
                 </div>

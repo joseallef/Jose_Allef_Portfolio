@@ -6,7 +6,6 @@ module.exports = {
   ],
   testPathIgnorePatterns: [
     '<rootDir>/.next/',
-    '<rootDir>/cypress/',
     '<rootDir>/dist/',
   ],
 };

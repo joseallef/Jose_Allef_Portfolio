@@ -25,7 +25,7 @@ const Col: React.FC<ColProps> = ({ children, value, offset, ...props }) => {
 
   return (
     <div
-      className={`px-4 ${value ? 'flex-grow flex-shrink' : 'flex-auto'} max-w-full`}
+      className={`px-4 ${value ? 'grow shrink' : 'flex-auto'} max-w-full`}
       style={{ flexBasis, marginLeft }}
       {...props}
     >
