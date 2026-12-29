@@ -111,27 +111,27 @@ export default function Contact() {
 
   return (
     <WrapperMain>
-      <div className="container max-w-6xl py-12">
-        <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
-          <h1 className="text-3xl font-bold tracking-tighter md:text-5xl">Vamos Conversar?</h1>
+      <div className="w-full max-w-6xl py-4 md:py-12">
+        <div className="flex flex-col items-center justify-center space-y-4 text-center mb-8 md:mb-12">
+          <h1 className="text-3xl font-bold tracking-tighter md:text-5xl">Contato</h1>
           <p className="max-w-[700px] text-muted-foreground md:text-xl">
-            Estou sempre aberto a novos projetos e parcerias. Sinta-se à vontade para entrar em contato!
+            Para falar comigo, use o formulário ou uma das redes abaixo.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-12">
           {/* Informações de Contato e Redes Sociais */}
           <div className="space-y-8">
             <div className="space-y-6">
               <h2 className="text-2xl font-semibold tracking-tight">Onde me encontrar</h2>
               <p className="text-muted-foreground">
-                Você pode me encontrar nas redes sociais abaixo ou enviar uma mensagem direta através do formulário.
+                Meus perfis nas redes:
               </p>
             </div>
 
             <div className="grid gap-4">
               <a
-                href="https://www.linkedin.com/in/josé-allef-17b508170/"
+                href="https://www.linkedin.com/in/jose-allef-17b508170/"
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center p-4 rounded-lg border border-border bg-card text-card-foreground hover:bg-accent/50 transition-colors group"
@@ -198,7 +198,7 @@ export default function Contact() {
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
-                  className={`flex h-10 w-full rounded-md border bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${errors.name ? 'border-destructive focus-visible:ring-destructive' : 'border-input'}`}
+                  className={`flex h-11 w-full rounded-md border bg-background px-3 py-2 text-base md:text-sm ring-offset-background file:border-0 file:bg-transparent file:text-base md:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${errors.name ? 'border-destructive focus-visible:ring-destructive' : 'border-input'}`}
                   placeholder="Seu nome"
                 />
                 {errors.name && <span className="text-xs text-destructive">{errors.name}</span>}
@@ -214,7 +214,7 @@ export default function Contact() {
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  className={`flex h-10 w-full rounded-md border bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${errors.email ? 'border-destructive focus-visible:ring-destructive' : 'border-input'}`}
+                  className={`flex h-11 w-full rounded-md border bg-background px-3 py-2 text-base md:text-sm ring-offset-background file:border-0 file:bg-transparent file:text-base md:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${errors.email ? 'border-destructive focus-visible:ring-destructive' : 'border-input'}`}
                   placeholder="seu@email.com"
                 />
                 {errors.email && <span className="text-xs text-destructive">{errors.email}</span>}
@@ -229,8 +229,8 @@ export default function Contact() {
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
-                  className={`flex min-h-[120px] w-full rounded-md border bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 resize-y ${errors.message ? 'border-destructive focus-visible:ring-destructive' : 'border-input'}`}
-                  placeholder="Como posso te ajudar?"
+                  className={`flex min-h-[120px] w-full rounded-md border bg-background px-3 py-2 text-base md:text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 resize-y ${errors.message ? 'border-destructive focus-visible:ring-destructive' : 'border-input'}`}
+                  placeholder="Escreva sua mensagem"
                 />
                 {errors.message && <span className="text-xs text-destructive">{errors.message}</span>}
               </div>

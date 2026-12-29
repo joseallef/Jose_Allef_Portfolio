@@ -3,16 +3,16 @@ export default function Footer() {
 
   return (
     <footer className="w-full border-t border-border bg-background py-6 mt-auto">
-      <div className="container flex flex-col items-center justify-between gap-4 md:h-16 md:flex-row max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container flex flex-col items-center justify-between gap-4 md:h-16 md:flex-row max-w-7xl mx-auto">
         <p className="text-center text-sm leading-loose text-muted-foreground md:text-left">
           © {new Date().getFullYear()} José Allef. Todos os direitos reservados.
         </p>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-1 md:-mr-2">
           <a
             href="https://github.com/joseallef"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-foreground transition-colors"
+            className="flex h-11 w-11 items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
           >
             <span className="sr-only">GitHub</span>
             <svg
@@ -28,7 +28,7 @@ export default function Footer() {
             href="https://www.linkedin.com/in/jose-allef-17b508170/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-foreground transition-colors"
+            className="flex h-11 w-11 items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
           >
              <span className="sr-only">LinkedIn</span>
              <svg

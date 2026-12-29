@@ -1,23 +1,39 @@
-import Card from '@components/commons/Card';
+import { MainProject } from '@components/commons/MainProject';
 import { WrapperMain } from '@components/commons/Main';
+import { PageHeader } from '@components/commons/PageHeader';
+import { ProjectCard } from '@components/commons/ProjectCard';
+import { StudyProjects } from '@components/screens/Projects/StudyProjects';
+import { otherProjects } from '@content/home';
 import { getProjectsContent } from '@services/cms';
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Projetos',
+  description: 'Projetos de José Allef: Lugar Certo, AssinarPDF, site de casamento e projetos de estudo.',
+  alternates: { canonical: '/projects' },
+};
+
+const normalizeUrl = (url: string) => url.replace(/\/+$/, '');
+const highlightedLinks = otherProjects.map(({ link }) => normalizeUrl(link));
 
 export default async function Projects() {
-  const allProjects = await getProjectsContent();
-  const { allPageProjects } = allProjects;
+  const cmsProjects = await getProjectsContent();
+  const studyProjects = cmsProjects.filter(({ link }) => !highlightedLinks.includes(normalizeUrl(link)));
 
   return (
     <WrapperMain>
-      <div className="flex flex-col items-center justify-center space-y-4 text-center py-8">
-        <h1 className="text-3xl font-bold tracking-tighter md:text-4xl">Meus Projetos</h1>
-        <p className="max-w-[700px] text-muted-foreground md:text-xl">
-          Uma coleção dos trabalhos desenvolvidos ao longo da minha jornada.
-        </p>
+      <PageHeader title="Projetos" description="Projetos que criei por conta própria e os que fiz para estudar." />
+
+      <div className="w-full">
+        <MainProject headingLevel="h2" />
+        <div className="my-6 grid gap-6 md:mb-20 md:grid-cols-2">
+          {otherProjects.map((project) => (
+            <ProjectCard key={project.title} project={project} headingLevel="h2" />
+          ))}
+        </div>
       </div>
-      <div className="border-b border-border w-full mb-8"></div>
-      <Card
-        allPageProjects={allPageProjects}
-      />
+
+      {studyProjects.length > 0 && <StudyProjects projects={studyProjects} />}
     </WrapperMain>
   );
 }

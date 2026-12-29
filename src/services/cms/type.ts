@@ -1,31 +1,13 @@
-export interface ICms {
-  allPageProjects: {
-    img: {
-      id: number;
-      url: string;
-    }[];
-    title: string;
-    description: string;
-    link: string;
+export interface ICmsProject {
+  img: {
+    id: number;
+    url: string;
   }[];
-}
-
-interface IIMage {
-  id: number;
-  url: string;
-}
-export interface IGetContentCms {
-  img: IIMage[];
   title: string;
   description: string;
   link: string;
 }
 
-export interface IGetContent {
-  allPageProjects: {
-    img: [];
-    title: string;
-    description: string;
-    link: string;
-  }[];
+export interface ICms {
+  allPageProjects: ICmsProject[];
 }

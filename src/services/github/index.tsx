@@ -1,23 +1,40 @@
-import { IRepoGit, IUserGit, IUserGitHub } from '@services/types';
+import { IRepoGit, IUserGit } from '@services/types';
 
-export const repositoryGitHub = async ({ user }: IUserGitHub) => {
-  // eslint-disable-next-line no-useless-catch
+const API_URL = 'https://api.github.com/users/joseallef';
+const ONE_HOUR = 3600;
+
+const request = async <T,>(path: string): Promise<T> => {
+  const headers: Record<string, string> = { Accept: 'application/vnd.github+json' };
+
+  // Opcional: aumenta o limite de consultas do GitHub
+  if (process.env.GITHUB_TOKEN) {
+    headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  }
+
+  const response = await fetch(`${API_URL}${path}`, { headers, next: { revalidate: ONE_HOUR } });
+  if (!response.ok) throw new Error(`GitHub respondeu ${response.status}`);
+
+  return response.json();
+};
+
+export const getGithubData = async () => {
   try {
-    // Agora chama nossa API interna protegida em vez do GitHub diretamente
-    const response = await fetch(`/api/github?username=${user}`);
+    const [user, repositories] = await Promise.all([
+      request<IUserGit>(''),
+      request<IRepoGit[]>('/repos?per_page=100&sort=pushed'),
+    ]);
 
-    if (!response.ok) {
-      const errorData = await response.json();
-      throw new Error(errorData.error || `Failed to fetch data: ${response.status}`);
-    }
+    // Repositórios próprios, com os que têm descrição primeiro
+    const ownRepositories = repositories
+      .filter((repo) => !repo.fork)
+      .sort((a, b) => Number(Boolean(b.description)) - Number(Boolean(a.description)))
+      .map(({ id, name, html_url, homepage, language, description, stargazers_count, fork }) => ({
+        id, name, html_url, homepage, language, description, stargazers_count, fork,
+      }));
 
-    const data = await response.json();
-
-    return {
-      gitUser: data.gitUser as IUserGit,
-      gitRepositories: data.gitRepositories as IRepoGit[]
-    };
+    return { user, repositories: ownRepositories };
   } catch (error) {
-    throw error;
+    console.error('Erro ao buscar dados do GitHub:', error instanceof Error ? error.message : error);
+    return null;
   }
 };

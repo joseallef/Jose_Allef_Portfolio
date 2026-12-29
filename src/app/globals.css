@@ -2,6 +2,8 @@
 
 @config '../../tailwind.config.js';
 
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
 /*
   The default border color has changed to `currentcolor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still
@@ -49,6 +51,7 @@
   --destructive-foreground: #f8fafc;
 
   --ring: #7c3aed;
+  --link: #6d28d9;
   --radius: 0.5rem;
 }
 
@@ -80,7 +83,8 @@
   --destructive: #7f1d1d;
   --destructive-foreground: #f8fafc;
 
-  --ring: #7c3aed;
+  --ring: #a78bfa;
+  --link: #a78bfa;
 }
 
 body {
@@ -137,7 +141,3 @@ body {
   animation-iteration-count: infinite;
 }
 
-/* Logo Theme Adaptation */
-[data-theme='light'] .logo-adaptive {
-  filter: invert(1);
-}

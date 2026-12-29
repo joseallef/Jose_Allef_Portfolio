@@ -6,7 +6,7 @@ interface WrapperMainProps {
 
 export const WrapperMain: React.FC<WrapperMainProps> = ({ children }) => {
   return (
-    <main className="flex w-full flex-col items-center justify-center py-12 md:py-10 lg:py-16 xl:py-24 2xl:py-32">
+    <main className="flex w-full flex-col items-center justify-center pb-10 pt-6 md:py-16">
       {children}
     </main>
   );

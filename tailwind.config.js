@@ -15,6 +15,7 @@ module.exports = {
         border: "var(--border)",
         input: "var(--input)",
         ring: "var(--ring)",
+        link: "var(--link)",
         background: "var(--background)",
         foreground: "var(--foreground)",
         primary: {

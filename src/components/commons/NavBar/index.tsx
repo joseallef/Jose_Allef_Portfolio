@@ -26,22 +26,30 @@ const links: ILink[] = [
   },
 ];
 
-export default function NavBar() {
+interface NavBarProps {
+  orientation?: 'horizontal' | 'vertical';
+  onNavigate?: () => void;
+}
+
+export default function NavBar({ orientation = 'horizontal', onNavigate }: NavBarProps) {
   const pathname = usePathname();
+  const isVertical = orientation === 'vertical';
 
   return (
-    <ul className="list-none flex justify-center gap-6 items-center w-full px-0 overflow-x-auto sm:overflow-visible no-scrollbar">
+    <ul className={isVertical ? 'flex flex-col divide-y divide-border' : 'flex items-center justify-center gap-6'}>
       {links.map((link) => {
         const isActive = link.url === '/' ? pathname === '/' : pathname.startsWith(link.url);
         
         return (
-          <li key={link.text} className=''>
+          <li key={link.text}>
             <NextLink 
-              href={link.url} 
-              className={`text-sm font-medium transition-colors duration-200 ${
+              href={link.url}
+              onClick={onNavigate}
+              aria-current={isActive ? 'page' : undefined}
+              className={`font-medium transition-colors duration-200 ${isVertical ? 'flex min-h-12 items-center text-base' : 'text-sm'} ${
                 isActive 
-                  ? 'text-primary font-bold' 
-                  : 'text-muted-foreground hover:text-primary'
+                  ? 'text-link' 
+                  : 'text-muted-foreground hover:text-link'
               }`}
             >
               {link.text}
