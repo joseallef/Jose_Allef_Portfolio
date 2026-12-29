@@ -1,6 +1,7 @@
 "use client";
 
 import { WrapperMain } from '@components/commons/Main';
+import { PageHeader } from '@components/commons/PageHeader';
 import { useToast } from 'hooks/Toast';
 import React, { useState } from 'react';
 
@@ -111,13 +112,8 @@ export default function Contact() {
 
   return (
     <WrapperMain>
-      <div className="w-full max-w-6xl py-4 md:py-12">
-        <div className="flex flex-col items-center justify-center space-y-4 text-center mb-8 md:mb-12">
-          <h1 className="text-3xl font-bold tracking-tighter md:text-5xl">Contato</h1>
-          <p className="max-w-[700px] text-muted-foreground md:text-xl">
-            Para falar comigo, use o formulário ou uma das redes abaixo.
-          </p>
-        </div>
+      <div className="w-full">
+        <PageHeader title="Contato" description="Para falar comigo, use o formulário ou uma das redes abaixo." />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-12">
           {/* Informações de Contato e Redes Sociais */}

@@ -21,7 +21,7 @@ export const Profile: React.FC<ProfileProps> = ({ user }) => {
         <div>
           <p className="text-lg font-bold">@{user.login}</p>
           <p className="text-sm text-muted-foreground">
-            {user.public_repos} repositórios, {user.followers} seguidores
+            {user.followers} seguidores
           </p>
         </div>
       </div>
