@@ -20,7 +20,7 @@ export default async function OpengraphImage() {
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: 80,
-          background: '#020817',
+          background: '#0c0c0f',
           color: '#f8fafc',
         }}
       >
@@ -28,7 +28,7 @@ export default async function OpengraphImage() {
           <div style={{ fontSize: 40, color: '#a78bfa' }}>{profile.name}</div>
           <div style={{ marginTop: 20, fontSize: 64, lineHeight: 1.15 }}>{profile.role}</div>
           <div style={{ marginTop: 32, width: 96, height: 8, borderRadius: 4, background: '#7c3aed' }} />
-          <div style={{ marginTop: 32, fontSize: 30, color: '#94a3b8' }}>React, Next.js e TypeScript</div>
+          <div style={{ marginTop: 32, fontSize: 30, color: '#a3a3ad' }}>React, Next.js e TypeScript</div>
         </div>
         {/* eslint-disable-next-line jsx-a11y/alt-text */}
         <img

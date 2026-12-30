@@ -23,73 +23,83 @@
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #020817;
+  --background: #fbfbfc;
+  --foreground: #111113;
 
-  --muted: #e2e8f0;
-  --muted-foreground: #64748b;
+  --muted: #ececef;
+  --muted-foreground: #5c5c66;
 
   --card: #ffffff;
-  --card-foreground: #020817;
+  --card-foreground: #111113;
 
   --popover: #ffffff;
-  --popover-foreground: #020817;
+  --popover-foreground: #111113;
 
-  --border: #cbd5e1;
-  --input: #cbd5e1;
+  --border: #dcdce1;
+  --input: #dcdce1;
 
   --primary: #7c3aed;
   --primary-foreground: #f8fafc;
 
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
+  --secondary: #f4f4f6;
+  --secondary-foreground: #111113;
 
-  --accent: #f1f5f9;
-  --accent-foreground: #0f172a;
+  --accent: #f4f4f6;
+  --accent-foreground: #111113;
 
   --destructive: #ef4444;
   --destructive-foreground: #f8fafc;
 
   --ring: #7c3aed;
   --link: #6d28d9;
+  --error: #b91c1c;
+  --success: #047857;
   --radius: 0.5rem;
 }
 
 [data-theme='dark'] {
-  --background: #020817;
-  --foreground: #f8fafc;
+  --background: #0c0c0f;
+  --foreground: #f5f5f7;
 
-  --muted: #1e293b;
-  --muted-foreground: #94a3b8;
+  --muted: #26262c;
+  --muted-foreground: #a3a3ad;
 
-  --card: #020817;
-  --card-foreground: #f8fafc;
+  --card: #141418;
+  --card-foreground: #f5f5f7;
 
-  --popover: #020817;
-  --popover-foreground: #f8fafc;
+  --popover: #141418;
+  --popover-foreground: #f5f5f7;
 
-  --border: #1e293b;
-  --input: #1e293b;
+  --border: #26262c;
+  --input: #26262c;
 
   --primary: #7c3aed;
-  --primary-foreground: #f8fafc;
+  --primary-foreground: #f5f5f7;
 
-  --secondary: #1e293b;
-  --secondary-foreground: #f8fafc;
+  --secondary: #26262c;
+  --secondary-foreground: #f5f5f7;
 
-  --accent: #1e293b;
-  --accent-foreground: #f8fafc;
+  --accent: #26262c;
+  --accent-foreground: #f5f5f7;
 
   --destructive: #7f1d1d;
-  --destructive-foreground: #f8fafc;
+  --destructive-foreground: #f5f5f7;
 
   --ring: #a78bfa;
   --link: #a78bfa;
+  --error: #fca5a5;
+  --success: #6ee7b7;
 }
 
 body {
   @apply bg-background text-foreground;
   font-family: var(--font-inter), sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-bricolage), var(--font-inter), sans-serif;
 }
 
 /* Custom Scrollbar */
@@ -111,11 +121,11 @@ body {
 }
 
 [data-theme='dark'] ::-webkit-scrollbar-thumb {
-  background-color: #334155;
+  background-color: #3a3a42;
 }
 
 [data-theme='dark'] ::-webkit-scrollbar-thumb:hover {
-  background-color: #475569;
+  background-color: #4c4c56;
 }
 
 /* Wave Animation */

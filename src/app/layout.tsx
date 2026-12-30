@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { Inter, Roboto_Mono } from 'next/font/google';
+import { Bricolage_Grotesque, Inter, Roboto_Mono } from 'next/font/google';
 import { ReactNode } from "react";
 import { SITE_URL } from '@content/site';
 import './globals.css';
@@ -9,6 +9,12 @@ import { cookies } from "next/headers";
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
+  display: 'swap',
+});
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ['latin'],
+  variable: '--font-bricolage',
   display: 'swap',
 });
 
@@ -67,7 +73,7 @@ export default async function RootLayout({
   const theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : undefined;
 
   return (
-    <html lang="pt-BR" data-theme={theme ?? 'dark'} className={`${inter.variable} ${robotoMono.variable}`}>
+    <html lang="pt-BR" data-theme={theme ?? 'dark'} className={`${inter.variable} ${bricolage.variable} ${robotoMono.variable}`}>
       <body>
         <Providers theme={theme}>
           {children}

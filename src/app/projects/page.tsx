@@ -26,7 +26,7 @@ export default async function Projects() {
 
       <div className="w-full">
         <MainProject headingLevel="h2" />
-        <div className="my-6 grid gap-6 md:mb-20 md:grid-cols-2">
+        <div className="my-10 grid gap-12 md:mb-20 md:mt-14 md:grid-cols-2 md:gap-8 lg:gap-12">
           {otherProjects.map((project) => (
             <ProjectCard key={project.title} project={project} headingLevel="h2" />
           ))}

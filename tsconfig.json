@@ -33,9 +33,6 @@
       ],
       "@content/*": [
         "./src/content/*"
-      ],
-      "hooks/*": [
-        "./src/hooks/*"
       ]
     },
     "target": "ES2017"

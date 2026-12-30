@@ -3,9 +3,11 @@
 export interface Project {
   title: string;
   description: string;
-  stack: string[];
-  image: string;
-  alt: string;
+  cover: {
+    color: string;
+    desktop: string;
+    mobile: string;
+  };
   link: string;
   code?: string;
 }
@@ -18,16 +20,18 @@ export interface Client {
   highlights?: string[];
   stack: string[];
   current?: boolean;
+  collapsed?: boolean;
 }
 
 export const profile = {
   name: 'José Allef',
   role: 'Desenvolvedor Full Stack com foco em front-end',
   summary:
-    'Desenvolvo sites e sistemas com React, Next.js e TypeScript. Hoje trabalho na modernização dos portais da Assembleia Legislativa de São Paulo.',
+    'Desenvolvo sites e sistemas com React, Next.js e TypeScript. Hoje trabalho nos portais da Assembleia Legislativa de São Paulo.',
   location: 'São Paulo, SP',
   github: 'https://github.com/joseallef',
   linkedin: 'https://www.linkedin.com/in/jose-allef-17b508170/',
+  instagram: 'https://www.instagram.com/allef_96/',
 };
 
 export const mainProject = {
@@ -35,17 +39,25 @@ export const mainProject = {
   tagline: 'Lista de compras e finanças da casa, na web e no celular',
   description:
     'Criei o Lugar Certo para organizar as compras do mercado. Você escaneia a nota fiscal e os produtos entram na lista com quantidade e preço. Também dá para ver se um produto ficou mais caro e controlar os gastos da casa.',
-  highlights: [
-    'Site e aplicativo de celular ligados à mesma conta',
-    'A lista funciona sem internet e atualiza quando a conexão volta',
-    'Testes automatizados no site e no aplicativo',
-  ],
   stack: ['Next.js', 'React Native', 'TypeScript', 'tRPC', 'Prisma', 'PostgreSQL'],
   link: 'https://www.lugarcerto.tec.br',
+  // Posição das telas: celular e, a partir de lg, computador
   screens: [
-    { name: 'scan', alt: 'Tela do app lendo o QR Code de uma nota fiscal' },
-    { name: 'hero', alt: 'Lista de compras do mês com progresso e previsão de gasto' },
-    { name: 'trend', alt: 'Produtos com variação de preço em relação à média' },
+    {
+      name: 'scan',
+      alt: 'Tela do app lendo o QR Code de uma nota fiscal',
+      position: 'left-[4%] top-20 w-[38%] sm:top-28 lg:left-0 lg:top-36 lg:w-[38%]',
+    },
+    {
+      name: 'trend',
+      alt: 'Produtos com variação de preço em relação à média',
+      position: 'right-[4%] top-20 w-[38%] sm:top-28 lg:right-[5%] lg:top-36 lg:w-[38%]',
+    },
+    {
+      name: 'hero',
+      alt: 'Lista de compras do mês com progresso e previsão de gasto',
+      position: 'left-[27%] top-2 w-[46%] lg:left-[25.5%] lg:top-14 lg:w-[44%]',
+    },
   ],
 };
 
@@ -54,9 +66,11 @@ export const otherProjects: Project[] = [
     title: 'AssinarPDF',
     description:
       'Site gratuito para assinar PDF, sem cadastro. O arquivo não sai do aparelho de quem está assinando.',
-    stack: ['Next.js', 'TypeScript', 'pdf-lib', 'Zustand'],
-    image: '/image/projects/assinarpdf.webp',
-    alt: 'Página inicial do AssinarPDF',
+    cover: {
+      color: '#2b3442',
+      desktop: '/image/projects/assinarpdf-desktop.webp',
+      mobile: '/image/projects/assinarpdf-mobile.webp',
+    },
     link: 'https://diario-tools.vercel.app',
     code: 'https://github.com/joseallef/diario-tools',
   },
@@ -64,9 +78,11 @@ export const otherProjects: Project[] = [
     title: 'Site de casamento',
     description:
       'Site que fiz para o meu casamento, com as informações do evento e uma lista de presentes para os convidados.',
-    stack: [],
-    image: '/image/projects/casamento.webp',
-    alt: 'Site de casamento com botão para a lista de presentes',
+    cover: {
+      color: '#bcd8c5',
+      desktop: '/image/projects/casamento-desktop.webp',
+      mobile: '/image/projects/casamento-mobile.webp',
+    },
     link: 'https://allef-larissa.vercel.app/',
   },
 ];
@@ -110,6 +126,7 @@ const clients: Client[] = [
   },
   {
     name: 'SIC-LGPD',
+    collapsed: true,
     detail: 'Atendimento à Lei Geral de Proteção de Dados em SP',
     period: 'Jun 2022 - Ago 2023',
     description: 'Sistema em que o cidadão pede informações sobre seus dados pessoais aos órgãos públicos.',
@@ -121,6 +138,7 @@ const clients: Client[] = [
   },
   {
     name: 'GEDAVE',
+    collapsed: true,
     detail: 'Gestão de defesa animal e vegetal',
     period: 'Mai 2022 - Jun 2022',
     description: 'Criei telas e formulários que funcionam em computador e celular, em um time com mais de trinta pessoas.',
@@ -128,6 +146,7 @@ const clients: Client[] = [
   },
   {
     name: 'Programa de formação',
+    collapsed: true,
     detail: 'Início na empresa',
     period: 'Mar 2022 - Mai 2022',
     description: 'Treinamento em tempo integral, com cursos da Alura e exercícios práticos.',

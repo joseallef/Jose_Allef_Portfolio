@@ -14,7 +14,7 @@ export const Section: React.FC<SectionProps> = ({ id, title, children }) => {
     <section
       id={id}
       aria-labelledby={titleId}
-      className="w-full scroll-mt-24 border-t border-border py-10 md:py-20"
+      className="w-full scroll-mt-20 py-10 md:py-16"
     >
       <SectionTitle id={titleId}>{title}</SectionTitle>
       {children}

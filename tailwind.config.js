@@ -16,6 +16,8 @@ module.exports = {
         input: "var(--input)",
         ring: "var(--ring)",
         link: "var(--link)",
+        error: "var(--error)",
+        success: "var(--success)",
         background: "var(--background)",
         foreground: "var(--foreground)",
         primary: {

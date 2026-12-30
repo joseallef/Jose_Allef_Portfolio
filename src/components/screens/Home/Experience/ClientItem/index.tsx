@@ -1,65 +1,63 @@
-import { TagList } from '@components/commons/TagList';
 import type { Client } from '@content/home';
-import { Check } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import React from 'react';
+import { ClientDetails } from '../ClientDetails';
 
 interface ClientItemProps {
   client: Client;
 }
 
 export const ClientItem: React.FC<ClientItemProps> = ({ client }) => {
-  const { name, detail, period, current, description, highlights, stack } = client;
+  const { name, detail, period, current, collapsed } = client;
+
+  const heading = (
+    <div>
+      <h4 className={`font-bold leading-snug tracking-tight ${collapsed ? 'text-lg' : 'text-xl md:text-2xl'}`}>
+        {name}
+      </h4>
+      <p className="text-muted-foreground">{detail}</p>
+    </div>
+  );
 
   return (
-    <li className="group relative pb-8 pl-7 last:pb-0 md:grid md:grid-cols-[11rem_1fr] md:gap-x-14 md:pb-6 md:pl-0">
+    <li
+      className={`group/item relative pl-8 last:pb-0 md:grid md:grid-cols-[11rem_1fr] md:gap-x-20 md:pl-0 ${
+        collapsed ? 'pb-6' : 'pb-12 md:pb-16'
+      }`}
+    >
       {/* Linha e ponto da linha do tempo */}
       <span
-        className="absolute bottom-0 left-[7px] top-3 w-0.5 bg-primary/30 group-last:hidden md:-bottom-8 md:left-[12.65rem] md:top-8"
+        className="absolute bottom-0 left-[7px] top-3 w-px bg-border group-last/item:hidden md:-bottom-2 md:left-[13.5rem]"
         aria-hidden="true"
       />
       <span
-        className={`absolute left-0 top-1 h-4 w-4 rounded-full border-2 border-primary ring-4 ring-background md:left-[12.25rem] md:top-7 ${
-          current ? 'bg-primary' : 'bg-background'
+        className={`absolute left-0 top-1.5 h-[15px] w-[15px] rounded-full border-2 ring-4 ring-background md:left-[calc(13.5rem-7px)] ${
+          current ? 'border-primary bg-primary' : 'border-muted-foreground bg-background'
         }`}
         aria-hidden="true"
       />
 
-      <p
-        className={`text-sm font-semibold md:pt-6 md:text-right ${
-          current ? 'text-link' : 'text-muted-foreground'
-        }`}
-      >
+      <p className={`pb-2 text-sm font-medium md:pt-1 ${current ? 'text-link' : 'text-muted-foreground'}`}>
         {period}
       </p>
 
-      <div
-        className={`mt-2 rounded-2xl border p-5 md:mt-0 md:p-6 ${
-          current ? 'border-primary/60 bg-primary/5' : 'border-border'
-        }`}
-      >
-        <div className="grid gap-5 lg:grid-cols-[1fr_15rem] lg:gap-10">
-          <div>
-            <h4 className="text-lg font-bold leading-snug md:text-xl">{name}</h4>
-            <p className="text-sm text-muted-foreground">{detail}</p>
-            <p className="mt-3 leading-relaxed">{description}</p>
-
-            {highlights && (
-              <ul className="mt-3 space-y-2">
-                {highlights.map((item) => (
-                  <li key={item} className="flex items-start gap-2 text-sm leading-relaxed text-muted-foreground">
-                    <Check className="mt-1 h-4 w-4 shrink-0 text-link" aria-hidden="true" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-
-          <div className="empty:hidden lg:pt-1">
-            {stack.length > 0 && <TagList items={stack} />}
-          </div>
+      {collapsed ? (
+        <details className="group/details">
+          <summary className="flex cursor-pointer list-none items-start justify-between gap-4 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+            {heading}
+            <ChevronDown
+              className="mt-1 h-5 w-5 shrink-0 text-muted-foreground transition-transform group-open/details:rotate-180"
+              aria-hidden="true"
+            />
+          </summary>
+          <ClientDetails client={client} />
+        </details>
+      ) : (
+        <div>
+          {heading}
+          <ClientDetails client={client} />
         </div>
-      </div>
+      )}
     </li>
   );
 };

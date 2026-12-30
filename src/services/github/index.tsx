@@ -17,6 +17,11 @@ const request = async <T,>(path: string): Promise<T> => {
   return response.json();
 };
 
+// Ignora descrições que só repetem o nome do repositório
+const simplify = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, '');
+const cleanDescription = (name: string, description: string | null) =>
+  description && !simplify(name).includes(simplify(description)) ? description : null;
+
 export const getGithubData = async () => {
   try {
     const [user, repositories] = await Promise.all([
@@ -27,6 +32,7 @@ export const getGithubData = async () => {
     // Repositórios próprios, com os que têm descrição primeiro
     const ownRepositories = repositories
       .filter((repo) => !repo.fork)
+      .map((repo) => ({ ...repo, description: cleanDescription(repo.name, repo.description) }))
       .sort((a, b) => Number(Boolean(b.description)) - Number(Boolean(a.description)))
       .map(({ id, name, html_url, homepage, language, description, stargazers_count, fork }) => ({
         id, name, html_url, homepage, language, description, stargazers_count, fork,

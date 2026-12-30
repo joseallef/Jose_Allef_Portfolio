@@ -1,8 +1,7 @@
-import TextLink from '@components/commons/Link';
-import { TagList } from '@components/commons/TagList';
 import { mainProject as project } from '@content/home';
+import { ArrowUpRight } from 'lucide-react';
+import Image from 'next/image';
 import React from 'react';
-import { PhoneScreen } from '../PhoneScreen';
 
 interface MainProjectProps {
   headingLevel?: 'h2' | 'h3';
@@ -10,25 +9,35 @@ interface MainProjectProps {
 
 export const MainProject: React.FC<MainProjectProps> = ({ headingLevel: Heading = 'h3' }) => {
   return (
-    <article className="grid items-center gap-6 overflow-hidden rounded-2xl border border-border bg-secondary p-5 md:gap-10 md:p-10 lg:grid-cols-2">
-      <div className="flex min-w-0 flex-col gap-4 md:gap-5">
-        <div>
-          <Heading className="text-2xl font-bold tracking-tight md:text-3xl">{project.title}</Heading>
-          <p className="mt-1 text-base font-medium text-muted-foreground">{project.tagline}</p>
-        </div>
-        <p className="leading-relaxed">{project.description}</p>
-        <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed marker:text-link">
-          {project.highlights.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-        <TagList items={project.stack} />
-        <TextLink href={project.link}>Visitar o Lugar Certo</TextLink>
+    <article className="grid w-full overflow-hidden rounded-3xl bg-[#05392d] text-white lg:grid-cols-[5fr_6fr]">
+      <div className="flex flex-col items-start p-6 pt-8 sm:p-10 lg:justify-center lg:py-16 lg:pl-14">
+        <Heading className="text-4xl font-bold tracking-tight md:text-6xl">{project.title}</Heading>
+        <p className="mt-3 text-lg font-medium text-emerald-200 md:text-xl">{project.tagline}</p>
+        <p className="mt-5 max-w-md leading-relaxed text-emerald-50/90">{project.description}</p>
+        <p className="mt-5 max-w-md text-sm leading-relaxed text-emerald-200/90">{project.stack.join(', ')}</p>
+        <a
+          href={project.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-[#05392d] transition-colors hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        >
+          Visitar o Lugar Certo
+          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          <span className="sr-only">(abre em nova aba)</span>
+        </a>
       </div>
 
-      <div className="-order-1 -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 scroll-px-5 sm:mx-0 sm:grid sm:grid-cols-3 sm:items-center sm:overflow-visible sm:px-0 lg:order-none">
-        {project.screens.map((screen, index) => (
-          <PhoneScreen key={screen.name} {...screen} className={index === 1 ? 'order-first sm:order-none' : 'sm:mt-8'} />
+      <div className="relative h-88 sm:h-120 lg:h-160">
+        {project.screens.map((screen) => (
+          <Image
+            key={screen.name}
+            src={`/image/projects/lugar-certo-${screen.name}-light.webp`}
+            alt={screen.alt}
+            width={740}
+            height={1648}
+            sizes="(min-width: 1024px) 300px, 55vw"
+            className={`absolute h-auto rounded-[1.75rem] border-4 border-neutral-900 shadow-2xl md:rounded-[2.25rem] ${screen.position}`}
+          />
         ))}
       </div>
     </article>

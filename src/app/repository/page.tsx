@@ -21,7 +21,7 @@ export default async function Repository() {
       <PageHeader title="Repositórios" description="Meus códigos públicos no GitHub." />
 
       {data ? (
-        <div className="w-full space-y-8">
+        <div className="w-full space-y-10">
           <Profile user={data.user} />
           <RepositoryList repositories={data.repositories} />
         </div>
