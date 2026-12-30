@@ -17,7 +17,7 @@ export default defineConfig([
     rules: { 'no-undef': 'off' },
   },
   {
-    files: ['*.config.js', 'jest.setup.js'],
+    files: ['*.config.js'],
     languageOptions: { globals: { module: 'writable', require: 'readonly' } },
     rules: { '@typescript-eslint/no-require-imports': 'off' },
   },

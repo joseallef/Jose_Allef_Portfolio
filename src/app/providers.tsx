@@ -3,22 +3,22 @@
 import { Box } from '@components/commons/Box';
 import Footer from '@components/commons/Footer';
 import Header from '@components/commons/Header';
-import { ThemeGlobalApp, type Theme } from '@components/wrappers/context';
-import { ModalProvider } from 'hooks/Modal';
-import { ToastProvider } from 'hooks/Toast';
+import { ThemeGlobalApp } from '@components/wrappers/context';
 import React from 'react';
 
-export function Providers({ children, theme }: { children: React.ReactNode, theme?: Theme }) {
+export function Providers({ children }: { children: React.ReactNode }) {
   return (
-    <ThemeGlobalApp initialTheme={theme}>
+    <ThemeGlobalApp>
       <Box>
-        <ToastProvider>
-          <ModalProvider>
-            <Header />
-            {children}
-            <Footer />
-          </ModalProvider>
-        </ToastProvider>
+        <a
+          href="#conteudo"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-60 focus:rounded-full focus:bg-foreground focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-background"
+        >
+          Pular para o conteúdo
+        </a>
+        <Header />
+        {children}
+        <Footer />
       </Box>
     </ThemeGlobalApp>
   );

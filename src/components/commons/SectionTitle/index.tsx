@@ -1,14 +1,15 @@
 import React from 'react';
 
 interface SectionTitleProps {
+  id?: string;
   children: React.ReactNode;
 }
 
-const SectionTitle: React.FC<SectionTitleProps> = ({ children }) => {
+const SectionTitle: React.FC<SectionTitleProps> = ({ id, children }) => {
   return (
-    <h1 className="w-full text-center flex justify-center items-center mt-10 text-2xl md:text-4xl font-bold italic">
+    <h2 id={id} className="mb-8 text-heading md:mb-10">
       {children}
-    </h1>
+    </h2>
   );
 };
 

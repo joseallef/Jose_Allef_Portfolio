@@ -1,31 +1,18 @@
-export interface ICms {
-  allPageProjects: {
-    img: {
-      id: number;
-      url: string;
-    }[];
-    title: string;
-    description: string;
-    link: string;
-  }[];
-}
-
-interface IIMage {
-  id: number;
-  url: string;
-}
-export interface IGetContentCms {
-  img: IIMage[];
+export interface ICmsProject {
   title: string;
   description: string;
   link: string;
+  imageUrl: string | null;
 }
 
-export interface IGetContent {
-  allPageProjects: {
-    img: [];
-    title: string;
-    description: string;
-    link: string;
-  }[];
+// O CMS devolve null nos campos que ficaram vazios
+export interface ICmsProjectResponse {
+  img: { id: number; url: string }[] | null;
+  title: string | null;
+  description: string | null;
+  link: string | null;
+}
+
+export interface ICms {
+  allPageProjects: ICmsProjectResponse[] | null;
 }

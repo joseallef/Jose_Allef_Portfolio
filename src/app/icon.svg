@@ -1,4 +1,13 @@
 <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-  <rect width="32" height="32" rx="8" fill="#7c3aed"/>
-  <text x="16" y="23" font-family="sans-serif" font-weight="900" font-size="16" text-anchor="middle" fill="white" letter-spacing="-1">JA</text>
+  <style>
+    .fundo { fill: #111113 }
+    .letra { fill: #ffffff }
+    @media (prefers-color-scheme: dark) {
+      .fundo { fill: #f5f5f7 }
+      .letra { fill: #111113 }
+    }
+  </style>
+  <rect class="fundo" width="32" height="32" rx="8"/>
+  <path class="letra" d="M9.78 22.01Q8.45 22.01 7.51 21.63Q6.57 21.24 5.96 20.42Q5.34 19.59 5 18.24L7.94 17.67Q8.12 18.64 8.48 19.12Q8.85 19.6 9.67 19.6Q10.47 19.6 10.82 19.16Q11.17 18.73 11.17 17.94L11.17 12.5L6.34 12.5L6.34 9.99L14.12 9.99L14.12 17.94Q14.12 19.23 13.72 20.03Q13.33 20.83 12.68 21.26Q12.04 21.69 11.28 21.85Q10.52 22.01 9.78 22.01Z"/>
+  <path class="letra" d="M14.41 21.79L18.75 9.99L22.67 9.99L27 21.79L23.81 21.79L20.69 11.95L17.6 21.79ZM17.53 18.82L17.53 16.46L23.84 16.46L23.84 18.82Z"/>
 </svg>

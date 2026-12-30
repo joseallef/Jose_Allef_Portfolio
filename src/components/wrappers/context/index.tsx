@@ -1,5 +1,6 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import React, {
   createContext,
   useCallback,
@@ -8,16 +9,12 @@ import React, {
   useState,
   useSyncExternalStore,
 } from 'react';
-
-export type Theme = 'dark' | 'light';
+import { applyTheme, DARK_QUERY, readTheme, saveTheme, type Theme } from './theme';
 
 type IContextType = {
   themeApp: Theme;
   toggleTheme: () => void;
 };
-
-const THEME_COOKIE_MAX_AGE = 30 * 24 * 60 * 60;
-const DARK_QUERY = '(prefers-color-scheme: dark)';
 
 export const ThemeApp = createContext<IContextType>({
   themeApp: 'dark',
@@ -30,26 +27,26 @@ const subscribeToDevice = (onChange: () => void) => {
   return () => media.removeEventListener('change', onChange);
 };
 
-const getDeviceTheme = (): Theme =>
-  window.matchMedia(DARK_QUERY).matches ? 'dark' : 'light';
-
 const getServerTheme = (): Theme => 'dark';
 
-export function ThemeGlobalApp({ children, initialTheme }: { children: React.ReactNode, initialTheme?: Theme }) {
-  // Escolha explícita do usuário; sem ela, segue o tema do dispositivo
-  const [chosenTheme, setChosenTheme] = useState<Theme | undefined>(initialTheme);
-  const deviceTheme = useSyncExternalStore(subscribeToDevice, getDeviceTheme, getServerTheme);
-  const themeApp = chosenTheme ?? deviceTheme;
+export function ThemeGlobalApp({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  // Escolha feita nesta visita; sem ela, usa a salva ou o tema do dispositivo
+  const [chosenTheme, setChosenTheme] = useState<Theme>();
+  const initialTheme = useSyncExternalStore(subscribeToDevice, readTheme, getServerTheme);
+  const themeApp = chosenTheme ?? initialTheme;
 
   const toggleTheme = useCallback(() => {
     const newTheme: Theme = themeApp === 'dark' ? 'light' : 'dark';
-    document.cookie = `theme=${newTheme}; path=/; max-age=${THEME_COOKIE_MAX_AGE}; samesite=lax`;
+    saveTheme(newTheme);
+    applyTheme(newTheme);
     setChosenTheme(newTheme);
   }, [themeApp]);
 
+  // Ao trocar de página, o Next recria a cor da barra do navegador
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', themeApp);
-  }, [themeApp]);
+    applyTheme(themeApp);
+  }, [themeApp, pathname]);
 
   const value = useMemo(() => ({ themeApp, toggleTheme }), [themeApp, toggleTheme]);
 

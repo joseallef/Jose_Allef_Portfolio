@@ -31,11 +31,15 @@
       "@services/*": [
         "./src/services/*"
       ],
-      "hooks/*": [
-        "./src/hooks/*"
+      "@content/*": [
+        "./src/content/*"
       ]
     },
-    "target": "ES2017"
+    "target": "ES2017",
+    "types": [
+      "node",
+      "jest"
+    ]
   },
   "include": [
     "next-env.d.ts",

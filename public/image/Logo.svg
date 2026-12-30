@@ -1,8 +1,0 @@
-<svg width="100" height="60" viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <style>
-      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@900&amp;display=swap');
-    </style>
-  </defs>
-  <text x="50" y="48" font-family="Inter, sans-serif" font-weight="900" font-size="50" text-anchor="middle" fill="white" letter-spacing="-4">JA</text>
-</svg>

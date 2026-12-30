@@ -1,23 +1,39 @@
-import Card from '@components/commons/Card';
+import { MainProject } from '@components/commons/MainProject';
 import { WrapperMain } from '@components/commons/Main';
-import { getProjectsContent } from '@services/cms';
+import { PageHeader } from '@components/commons/PageHeader';
+import { ProjectCard } from '@components/commons/ProjectCard';
+import { StudyProjects } from '@components/screens/Projects/StudyProjects';
+import { StudyProjectsSkeleton } from '@components/screens/Projects/StudyProjectsSkeleton';
+import { otherProjects } from '@content/home';
+import { getPageMetadata } from '@content/metadata';
+import { Suspense } from 'react';
 
-export default async function Projects() {
-  const allProjects = await getProjectsContent();
-  const { allPageProjects } = allProjects;
+export const metadata = getPageMetadata({
+  title: 'Projetos',
+  description: 'Projetos de José Allef: Lugar Certo, AssinarPDF, site de casamento e projetos de estudo.',
+  path: '/projects',
+});
 
+// Refaz a página no máximo uma vez por hora
+export const revalidate = 3600;
+
+export default function Projects() {
   return (
     <WrapperMain>
-      <div className="flex flex-col items-center justify-center space-y-4 text-center py-8">
-        <h1 className="text-3xl font-bold tracking-tighter md:text-4xl">Meus Projetos</h1>
-        <p className="max-w-[700px] text-muted-foreground md:text-xl">
-          Uma coleção dos trabalhos desenvolvidos ao longo da minha jornada.
-        </p>
+      <PageHeader title="Projetos" description="Projetos que criei por conta própria e os que fiz para estudar." />
+
+      <div className="w-full">
+        <MainProject headingLevel="h2" eagerImages />
+        <div className="my-10 grid grid-cols-1 gap-12 md:mb-20 md:mt-14 md:grid-cols-2 md:gap-8 lg:gap-12">
+          {otherProjects.map((project) => (
+            <ProjectCard key={project.title} project={project} headingLevel="h2" />
+          ))}
+        </div>
       </div>
-      <div className="border-b border-border w-full mb-8"></div>
-      <Card
-        allPageProjects={allPageProjects}
-      />
+
+      <Suspense fallback={<StudyProjectsSkeleton />}>
+        <StudyProjects />
+      </Suspense>
     </WrapperMain>
   );
 }

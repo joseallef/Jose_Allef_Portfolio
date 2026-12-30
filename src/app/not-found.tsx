@@ -1,16 +1,30 @@
+import { ButtonLink } from '@components/commons/Button';
+import { WrapperMain } from '@components/commons/Main';
+import { StatusScreen } from '@components/commons/StatusScreen';
+import { NotFoundScene } from '@components/screens/NotFound/NotFoundScene';
+import { PathTerminal } from '@components/screens/NotFound/PathTerminal';
+import { Metadata } from 'next';
 
-export default function Page404() {
+export const metadata: Metadata = {
+  title: 'Página não encontrada',
+};
+
+export default function NotFound() {
   return (
-    <main className="flex justify-center items-center w-full relative h-full">
-      <span className="block mt-1/4 w-full z-10 text-center text-4xl text-gray-300">
-        404 Page Not Found
-      </span>
-
-      <img
-        src="/image/404.svg"
-        alt="Page Not Found"
-        className="absolute top-1/4 left-1/2 transform -translate-x-1/2 w-auto h-96 z-0"
-      />
-    </main>
+    <WrapperMain>
+      <StatusScreen
+        scene={<NotFoundScene />}
+        title="Página não encontrada"
+        description="O endereço pode ter mudado ou não existe mais."
+        actions={
+          <>
+            <ButtonLink href="/">Voltar para o início</ButtonLink>
+            <ButtonLink href="/projects" variant="outline">Ver projetos</ButtonLink>
+          </>
+        }
+      >
+        <PathTerminal />
+      </StatusScreen>
+    </WrapperMain>
   );
 }
