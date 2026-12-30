@@ -10,7 +10,8 @@ permissions:
 
 jobs:
   qualidade:
-    name: Lint, tipos, testes e build
+    # A proteção da branch master exige uma verificação com este nome exato
+    name: Lint
     runs-on: ubuntu-latest
 
     steps:
