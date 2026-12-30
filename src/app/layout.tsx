@@ -1,28 +1,11 @@
-import { Metadata } from "next";
-import { Bricolage_Grotesque, Inter, Roboto_Mono } from 'next/font/google';
+import { themeColors, themeScript } from '@components/wrappers/context/theme';
+import { Metadata, Viewport } from "next";
 import { ReactNode } from "react";
+import { getShareMetadata } from '@content/metadata';
 import { SITE_URL } from '@content/site';
+import { fontVariables } from './fonts';
 import './globals.css';
 import { Providers } from "./providers";
-import { cookies } from "next/headers";
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-});
-
-const bricolage = Bricolage_Grotesque({
-  subsets: ['latin'],
-  variable: '--font-bricolage',
-  display: 'swap',
-});
-
-const robotoMono = Roboto_Mono({
-  subsets: ['latin'],
-  variable: '--font-roboto-mono',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -34,19 +17,11 @@ export const metadata: Metadata = {
   keywords: ['José Allef', 'Desenvolvedor Full Stack', 'Desenvolvedor Front-end', 'React', 'Next.js', 'TypeScript', 'React Native', 'Node.js', 'São Paulo'],
   authors: [{ name: 'José Allef', url: SITE_URL }],
   creator: 'José Allef',
-  openGraph: {
-    type: 'website',
-    locale: 'pt_BR',
-    url: SITE_URL,
+  ...getShareMetadata({
     title: 'José Allef | Desenvolvedor Full Stack com foco em front-end',
     description: 'Conheça meus projetos e minha experiência com React, Next.js e TypeScript.',
-    siteName: 'José Allef Portfólio',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'José Allef | Desenvolvedor Full Stack com foco em front-end',
-    description: 'Conheça meus projetos e minha experiência com React, Next.js e TypeScript.',
-  },
+    path: '/',
+  }),
   robots: {
     index: true,
     follow: true,
@@ -63,19 +38,25 @@ export const metadata: Metadata = {
   },
 }
 
-export default async function RootLayout({
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: themeColors.light },
+    { media: '(prefers-color-scheme: dark)', color: themeColors.dark },
+  ],
+};
+
+export default function RootLayout({
   children,
 }: {
   children: ReactNode
 }) {
-  const cookieStore = await cookies();
-  const savedTheme = cookieStore.get('theme')?.value;
-  const theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : undefined;
-
   return (
-    <html lang="pt-BR" data-theme={theme ?? 'dark'} className={`${inter.variable} ${bricolage.variable} ${robotoMono.variable}`}>
+    <html lang="pt-BR" data-theme="dark" className={fontVariables} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
-        <Providers theme={theme}>
+        <Providers>
           {children}
         </Providers>
       </body>

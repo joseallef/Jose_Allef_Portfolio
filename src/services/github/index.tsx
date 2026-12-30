@@ -1,7 +1,9 @@
+import { keepLastVersion } from '@services/keepLastVersion';
 import { IRepoGit, IUserGit } from '@services/types';
 
 const API_URL = 'https://api.github.com/users/joseallef';
 const ONE_HOUR = 3600;
+const TIMEOUT = 8000;
 
 const request = async <T,>(path: string): Promise<T> => {
   const headers: Record<string, string> = { Accept: 'application/vnd.github+json' };
@@ -11,7 +13,11 @@ const request = async <T,>(path: string): Promise<T> => {
     headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   }
 
-  const response = await fetch(`${API_URL}${path}`, { headers, next: { revalidate: ONE_HOUR } });
+  const response = await fetch(`${API_URL}${path}`, {
+    headers,
+    next: { revalidate: ONE_HOUR },
+    signal: AbortSignal.timeout(TIMEOUT),
+  });
   if (!response.ok) throw new Error(`GitHub respondeu ${response.status}`);
 
   return response.json();
@@ -41,6 +47,7 @@ export const getGithubData = async () => {
     return { user, repositories: ownRepositories };
   } catch (error) {
     console.error('Erro ao buscar dados do GitHub:', error instanceof Error ? error.message : error);
+    keepLastVersion(error);
     return null;
   }
 };

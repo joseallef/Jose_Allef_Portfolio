@@ -2,19 +2,19 @@ import type { Client } from '@content/home';
 import { ChevronDown } from 'lucide-react';
 import React from 'react';
 import { ClientDetails } from '../ClientDetails';
+import { SecretTitle } from '../SecretTitle';
 
 interface ClientItemProps {
   client: Client;
 }
 
 export const ClientItem: React.FC<ClientItemProps> = ({ client }) => {
-  const { name, detail, period, current, collapsed } = client;
+  const { name, detail, period, current, collapsed, secret } = client;
 
   const heading = (
-    <div>
-      <h4 className={`font-bold leading-snug tracking-tight ${collapsed ? 'text-lg' : 'text-xl md:text-2xl'}`}>
-        {name}
-      </h4>
+    <div className="min-w-0">
+      {secret && <SecretTitle />}
+      <h4 className={secret ? 'mt-4 text-item' : 'text-item'}>{name}</h4>
       <p className="text-muted-foreground">{detail}</p>
     </div>
   );
@@ -37,7 +37,7 @@ export const ClientItem: React.FC<ClientItemProps> = ({ client }) => {
         aria-hidden="true"
       />
 
-      <p className={`pb-2 text-sm font-medium md:pt-1 ${current ? 'text-link' : 'text-muted-foreground'}`}>
+      <p className={`pb-2 text-sm font-medium md:pt-1 ${current ? 'text-foreground' : 'text-muted-foreground'}`}>
         {period}
       </p>
 

@@ -1,11 +1,10 @@
-module.exports = {
-  setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
-  moduleDirectories: [
-    '<rootDir>/node_modules',
-    'node_modules',
-  ],
-  testPathIgnorePatterns: [
-    '<rootDir>/.next/',
-    '<rootDir>/dist/',
-  ],
-};
+const nextJest = require('next/jest');
+
+const createJestConfig = nextJest({ dir: './' });
+
+module.exports = createJestConfig({
+  testEnvironment: 'node',
+  moduleNameMapper: {
+    '^@(app|components|services|content)/(.*)$': '<rootDir>/src/$1/$2',
+  },
+});

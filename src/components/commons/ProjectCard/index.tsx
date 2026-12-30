@@ -12,9 +12,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, headingLevel:
   return (
     <article>
       <ProjectCover cover={project.cover} title={project.title} />
-      <Heading className="mt-6 text-2xl font-bold tracking-tight">{project.title}</Heading>
+      <Heading className="mt-6 text-item">{project.title}</Heading>
       <p className="mt-2 max-w-md leading-relaxed text-muted-foreground">{project.description}</p>
-      <div className="mt-2 flex gap-6">
+      <div className="mt-2 flex flex-wrap gap-x-6">
         <TextLink href={project.link}>Visitar site</TextLink>
         {project.code && <TextLink href={project.code}>Ver código</TextLink>}
       </div>

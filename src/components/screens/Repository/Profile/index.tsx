@@ -15,9 +15,9 @@ export const Profile: React.FC<ProfileProps> = ({ user }) => {
         alt=""
         width={128}
         height={128}
-        className="h-16 w-16 rounded-full object-cover"
+        className="h-16 w-16 shrink-0 rounded-full object-cover"
       />
-      <div>
+      <div className="min-w-0 wrap-anywhere">
         <p className="font-semibold">
           @{user.login}
           <span className="font-normal text-muted-foreground">, {user.followers} seguidores</span>

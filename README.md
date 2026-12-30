@@ -1,59 +1,43 @@
-<h1 align="center">
-  <p>Website</p>
-  <img src="https://user-images.githubusercontent.com/46696111/157259784-91775083-ad4e-4c8c-ac07-f4443d0f2e08.gif">  
-</h1>
+# Portfólio de José Allef
 
-<h4 align="center"> 
-    :construction:  Projeto em construção  :construction:
-</h4>
+Site com meus projetos, minha experiência e meus repositórios públicos, feito para qualquer pessoa entender, mesmo sem conhecer programação ou o GitHub.
 
-## Descrição
-- Site de portfólio, funciona como uma "vitrine" de alguns dos projetos que construí ao longo do tempo visando deixar mais visível para pessoas que tem pouca ou nenhuma familiaridade com Github, ou pior com código.
-
-## Link
-- https://jose-allef.vercel.app/
+**No ar:** https://jose-allef.vercel.app
 
 ## Tecnologias
 
-- [NextJS](https://nextjs.org/)
-- [Tailwind](https://tailwindcss.com/)
-- [GraphQL](https://graphcdn.io/)
+- [Next.js](https://nextjs.org/), [React](https://react.dev/) e [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [GraphQL](https://graphql.org/) com o [DatoCMS](https://www.datocms.com/), para os projetos de estudo
+- [EmailJS](https://www.emailjs.com/), para o formulário de contato
+- [Vercel](https://vercel.com/), para a hospedagem
 
-## Plataformas
-- [Vercel](https://vercel.com/)
-- [DatoCMS](https://www.datocms.com/)
+## Rodar no computador
 
-## Rodar local
-
-**1. Clone o repositório**
+Você precisa do Node.js 24.
 
 ```bash
-  git clone https://github.com/joseallef/Jose_Allef_Portfolio
+git clone https://github.com/joseallef/Jose_Allef_Portfolio
+cd Jose_Allef_Portfolio
+npm install
+cp .env.example .env.local
+npm run dev
 ```
 
-**2. Entre na pasta**
+O site abre em http://localhost:3000. Ele funciona sem preencher o `.env.local`, mas os projetos de estudo não aparecem e o formulário de contato não envia mensagens.
 
-```bash
-  cd Jose_Allef_Portfolio
-```
+## Comandos
 
-**3. Instale as dependências**
+| Comando | O que faz |
+| --- | --- |
+| `npm run dev` | Abre o site para desenvolvimento |
+| `npm run build` | Gera a versão de produção |
+| `npm run lint` | Verifica o padrão do código |
+| `npm run typecheck` | Verifica os tipos |
+| `npm test` | Roda os testes |
 
-```bash
-  npm install
-```
+Os textos da página inicial ficam em `src/content/home.ts`.
 
-**4. Rodar local**
-
-```bash
-  npm run dev
-```
-
-**4. O servidor iniciará na porta 3000 - acesse http://localhost:3000**
-
-```bash
-  http://localhost:3000
-```
 ## Licença
 
-**MIT**
+MIT
