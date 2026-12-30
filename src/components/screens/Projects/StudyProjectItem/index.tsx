@@ -7,6 +7,8 @@ interface StudyProjectItemProps {
   project: ICmsProject;
 }
 
+const isGithubLink = (url: string) => /^https?:\/\/(www\.)?github\.com\//i.test(url);
+
 export const StudyProjectItem: React.FC<StudyProjectItemProps> = ({ project }) => {
   const { title, description, link, imageUrl } = project;
 
@@ -28,7 +30,7 @@ export const StudyProjectItem: React.FC<StudyProjectItemProps> = ({ project }) =
         <h3 className="text-item">{title}</h3>
         <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">{description}</p>
       </div>
-      <TextLink href={link}>Visitar site</TextLink>
+      <TextLink href={link}>{isGithubLink(link) ? 'Ver código' : 'Visitar site'}</TextLink>
     </li>
   );
 };
