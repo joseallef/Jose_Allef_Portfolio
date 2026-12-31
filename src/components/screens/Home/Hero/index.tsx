@@ -14,11 +14,11 @@ export const Hero: React.FC = () => {
         height={512}
         preload
         fetchPriority="high"
-        sizes="(min-width: 1024px) 288px, (min-width: 768px) 224px, 96px"
-        className="animate-rise h-24 w-24 rounded-full object-cover md:order-last md:h-56 md:w-56 lg:h-72 lg:w-72"
+        sizes="(min-width: 1024px) 288px, (min-width: 768px) 224px, 128px"
+        className="animate-rise h-32 w-32 justify-self-center rounded-full object-cover md:order-last md:h-56 md:w-56 lg:h-72 lg:w-72"
       />
       <div className="animate-rise">
-        <p className="text-lead text-muted-foreground">{profile.name}</p>
+        <p className="text-center text-lead text-muted-foreground md:text-left">{profile.name}</p>
         <h1 className="mt-3 max-w-3xl text-balance text-display">
           {profile.role}
         </h1>

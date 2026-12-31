@@ -79,7 +79,7 @@ export const otherProjects: Project[] = [
       desktop: '/image/projects/assinarpdf-desktop.webp',
       mobile: '/image/projects/assinarpdf-mobile.webp',
     },
-    link: 'https://diario-tools.vercel.app',
+    link: 'https://assinarpdf.lugarcerto.tec.br',
     code: 'https://github.com/joseallef/diario-tools',
   },
   {
